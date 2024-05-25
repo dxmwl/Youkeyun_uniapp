@@ -212,7 +212,7 @@
     onShareAppMessage() {
       const app = this
       return {
-         title: "fuint会员系统",
+         title: "友客云会员系统",
          path: "/pages/index/index?" + app.$getShareUrlParams()
       }
     },
