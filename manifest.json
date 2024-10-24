@@ -1,5 +1,5 @@
 {
-    "name" : "友客云会员营销系统",
+    "name" : "友客云智慧商铺",
     "appid" : "__UNI__35D0AEF",
     "description" : "友客云会员营销系统",
     "versionName" : "2.0.0",
@@ -78,7 +78,7 @@
     "quickapp" : {},
     /* 小程序特有相关 */
     "mp-weixin" : {
-        "appid" : "wxb6af3741686162bc",
+        "appid" : "wx4e408783e9703dd8",
         "setting" : {
             "urlCheck" : false,
             "es6" : true,
