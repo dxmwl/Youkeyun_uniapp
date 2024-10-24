@@ -37,6 +37,7 @@
   import * as settingApi from '@/api/setting'
   import * as Api from '@/api/page'
   import MescrollCompMixin from "@/components/mescroll-uni/mixins/mescroll-comp.js";
+  import config from '@/config'
 
   const App = getApp()
   
@@ -82,9 +83,9 @@
                     }, {
                         "imgUrl": "/static/nav/4.png",
                         "imgName": "icon-1.png",
-                        "linkUrl": "pages\/coupon\/list?type=T",
-                        "text": "热门活动",
-                        "tip": "抽奖、次卡等",
+                        "linkUrl": "pages\/share\/index",
+                        "text": "邀请有礼",
+                        "tip": "邀请获取奖励",
                         "color": "#666666"}],
             "goodsStyle": {
                 "background": "#F6F6F6",
@@ -115,7 +116,6 @@
             }
         },
         banner: [],
-        goods: [],
         storeInfo: null,
         isReflash: false,
         isLoading: false
@@ -167,7 +167,6 @@
           Api.home()
             .then(result => {
                  app.banner = result.data.banner;
-                 app.goods = result.data.goods;
                  uni.removeStorageSync("reflashHomeData");
                  app.isReflash = false;
             })
@@ -212,7 +211,7 @@
     onShareAppMessage() {
       const app = this
       return {
-         title: "友客云会员系统",
+         title: config.name,
          path: "/pages/index/index?" + app.$getShareUrlParams()
       }
     },
@@ -226,7 +225,7 @@
       const app = this
       const { page } = app
       return {
-        title: page.params.share_title,
+        title: config.name,
         path: "/pages/index/index?" + app.$getShareUrlParams()
       }
     }

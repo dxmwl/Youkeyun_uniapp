@@ -452,8 +452,11 @@
           if (!app.orderMode) {
               orderMode = "express";
           }
-          
-          app.showPayPopup = true;
+          if (!app.payPrice) {
+              app.doSubmitOrder(PayTypeEnum.BALANCE.value)
+          } else {
+              app.showPayPopup = true;
+          }
       },
 
       // 订单提交
@@ -539,6 +542,9 @@
 
       // 跳转到订单结果页
       navToOrderResult(orderId, message) {
+        if (!message || message == undefined) {
+            message = "";
+        }
         this.$navTo('pages/order/result?orderId='+orderId+'&message=' + message);
       }
     }

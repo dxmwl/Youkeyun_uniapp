@@ -91,6 +91,7 @@
   import * as giveApi from '@/api/give'
   import * as couponApi from '@/api/coupon'
   import * as MessageApi from '@/api/message'
+  import config from '@/config'
 
   export default {
     components: {
@@ -259,8 +260,8 @@
     onShareAppMessage() {
       const app = this
       return {
-         title: "卡券分享",
-         path: "/pages/coupon/detail?couponId=" + app.couponId
+         title: config.name + "卡券分享",
+         path: "/pages/coupon/detail?couponId=" + app.couponId + "&" + app.$getShareUrlParams()
       }
     },
     
@@ -273,8 +274,8 @@
       const app = this
       const { page } = app
       return {
-        title: "卡券分享",
-        path: "/pages/coupon/detail?couponId=" + app.couponId
+        title: config.name + "卡券分享",
+        path: "/pages/coupon/detail?couponId=" + app.couponId + "&" + app.$getShareUrlParams()
       }
     }
   }
