@@ -74,7 +74,7 @@
             <view v-if="userCouponId && detail.status != 'D'" class="btn-item btn-item-main" @click="remove(userCouponId)">
               <text>删除卡券</text>
             </view>
-            <view v-else class="btn-item btn-item-main state">
+            <view v-if="detail.status == 'D'" class="btn-item btn-item-main state">
               <text>已删除</text>
             </view>
           </view>
@@ -239,7 +239,8 @@
                 app.receiveCode = '';
                 // 显示提示
                 if (parseInt(result.code) === 200) {
-                    app.detail.isReceive = true
+                    app.detail.isReceive = true;
+                    app.detail.status = 'A';
                     app.$success("领取成功！")
                     // #ifdef MP-WEIXIN
                     MessageApi.getSubTemplate({keys: "couponArrival,couponConfirm"}).then(result => {
@@ -319,7 +320,7 @@
     color:#666666;
   }
   .base {
-        border: dashed 5rpx #cccccc;
+        border: #cccccc solid 1rpx;
         padding: 30rpx;
         border-radius: 10rpx;
         margin: 20rpx;
@@ -329,7 +330,7 @@
         .coupon-main {
             clear: both;
             min-height: 164rpx;
-            border: #ccc dashed 2rpx;
+            background: #f5f5f5;
             border-radius: 5rpx;
             margin-bottom: 20rpx;
             .left {
@@ -339,13 +340,13 @@
                     width: 210rpx;
                     height: 160rpx;
                     border-radius: 8rpx;
-                    border-right: #cccccc dashed 2rpx;
                 }
             }
             .right {
                 width: 380rpx;
                 float: left;
                 overflow: hidden;
+                padding-left: 6rpx;
                 .name {
                     font-size: 38rpx;
                 }
@@ -373,7 +374,7 @@
         }
   }
   .coupon-qr {
-      border: dashed 5rpx #cccccc;
+      border: #cccccc solid 1rpx;
       border-radius: 10rpx;
       margin: 20rpx;
       text-align: center;
@@ -398,8 +399,8 @@
   }
   .coupon-content {
     padding: 30rpx;
-    border: dashed 5rpx #cccccc;
-    border-radius: 5rpx;
+    border: #cccccc solid 1rpx;
+    border-radius: 10rpx;
     margin: 20rpx 20rpx 200rpx 20rpx;
     min-height: 400rpx;
     .title {

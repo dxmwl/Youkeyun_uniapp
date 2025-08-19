@@ -136,6 +136,12 @@
             </view>
             <view class="item-name">商户管理</view>
           </view>
+          <view v-else class="service-item disabled" @click="handleBeMerchant()">
+            <view class="item-icon">
+              <text class="iconfont icon-dianpu"></text>
+            </view>
+            <view class="item-name">商户管理</view>
+          </view>
         </block>
       </view>
     </view>
@@ -427,6 +433,10 @@
       // 跳转到服务页面
       handleService({ url }) {
           this.$navTo(url)
+      },
+      // 成为商家
+      handleBeMerchant() {
+          this.$error('请联系管理员添加您的员工身份信息！');
       }
     },
 
@@ -584,7 +594,7 @@
     margin: 10rpx 20rpx 10rpx 20rpx;
     padding: 40rpx 0;
     border: 2rpx #f5f5f5 solid;
-
+    border-radius: 10rpx;
     .asset-right {
       width: 200rpx;
       border-left: 1rpx solid #eee;
@@ -617,7 +627,7 @@
     width: 94%;
     box-shadow: 0 1rpx 5rpx 0px rgba(0, 0, 0, 0.05);
     font-size: 30rpx;
-    border-radius: 5rpx;
+    border-radius: 10rpx;
     background: #fff;
     border: 2rpx #f5f5f5 solid;
     &-item {
@@ -663,7 +673,7 @@
     padding: 10rpx 0rpx;
     width: 94%;
     box-shadow: 0 1rpx 5rpx 0px rgba(0, 0, 0, 0.05);
-    border-radius: 5rpx;
+    border-radius: 10rpx;
     display: block;
 
     .service-title {
@@ -692,7 +702,14 @@
           text-align: center;
           margin-right: 10rpx;
         }
-
+      }
+      .disabled {
+         .item-icon {
+             color: #cccccc;
+         }
+         .item-name {
+             color: #cccccc;
+         }
       }
     }
   }
@@ -706,7 +723,7 @@
   .member-update {
       margin: 22rpx auto 0rpx auto;
       padding: 20rpx 0;
-      border-radius: 5rpx;
+      border-radius: 10rpx;
       box-shadow: 0 1rpx 5rpx 0px rgba(0, 0, 0, 0.05);
       background: #fff;
       width: 94%;
