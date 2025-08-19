@@ -31,13 +31,13 @@
           @click="onSwitchService(item.value)">{{ item.name }}</view>
       </view>
     </view>
-    
+
     <!-- 订单总金额 -->
     <view class="row-money b-f m-top20 dis-flex">
       <view class="row-title">订单总金额</view>
       <view class="money col-m">￥{{ orderInfo.amount }}</view>
     </view>
-    
+
     <!-- 实付款 -->
     <view class="row-money b-f m-top20 dis-flex">
       <view class="row-title">实际付款</view>
@@ -415,7 +415,7 @@
       line-height: 80rpx;
       text-align: center;
       color: #fff;
-      border-radius: 8rpx;
+      border-radius: 40rpx;
     }
 
     .btn-item-main {

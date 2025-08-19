@@ -19,7 +19,7 @@
       "pagePath": "pages/user/index",
       "iconPath": "static/tabbar/user.png",
       "selectedIconPath": "static/tabbar/user-active.png",
-      "text": "我的" 
+      "text": "我的"
     }]
   },
   "pages": [
@@ -75,6 +75,12 @@
       "path": "pages/user/password",
       "style": {
         "navigationBarTitleText": "我的密码"
+      }
+    },
+    {
+      "path": "pages/user/mobile",
+      "style": {
+        "navigationBarTitleText": "修改手机号"
       }
     },
     {
@@ -320,9 +326,45 @@
       }
     },
     {
+      "path": "pages/merchant/member/detail",
+      "style": {
+        "navigationBarTitleText": "会员详情"
+      }
+    },
+    {
+      "path": "pages/merchant/member/add",
+      "style": {
+        "navigationBarTitleText": "会员登记"
+      }
+    },
+    {
+      "path": "pages/merchant/member/setting",
+      "style": {
+        "navigationBarTitleText": "会员编辑"
+      }
+    },
+    {
       "path": "pages/merchant/order/index",
       "style": {
         "navigationBarTitleText": "订单列表"
+      }
+    },
+    {
+      "path": "pages/merchant/balance/recharge",
+      "style": {
+        "navigationBarTitleText": "会员充值"
+      }
+    },
+    {
+      "path": "pages/merchant/coupon/receive",
+      "style": {
+        "navigationBarTitleText": "卡券发放"
+      }
+    },
+    {
+      "path": "pages/merchant/book/index",
+      "style": {
+        "navigationBarTitleText": "预约管理"
       }
     },
     {
@@ -377,6 +419,12 @@
       "path": "pages/book/bookDetail",
       "style": {
         "navigationBarTitleText": "预约详情"
+      }
+    },
+    {
+      "path": "pages/merchant/order/confirm",
+      "style": {
+        "navigationBarTitleText": "核销订单"
       }
     }
   ],

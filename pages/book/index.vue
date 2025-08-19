@@ -194,7 +194,7 @@
     display: inline-block;
     padding: 0 10rpx;
     text-align: center;
-    min-width: 20%;
+    min-width: 10%;
     height: 87rpx;
     line-height: 88rpx;
     box-sizing: border-box;
@@ -204,8 +204,8 @@
     }
 
     &.active .value {
-      color: #fd4a5f;
-      border-bottom: 4rpx solid #fd4a5f;
+      color: #000;
+      border-bottom: 4rpx solid #000;
       font-weight: bold;
     }
   }

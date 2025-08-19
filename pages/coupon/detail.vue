@@ -2,16 +2,17 @@
   <view v-if="!isLoading" class="container b-f p-b">
     <view class="base">
         <view class="coupon-main">
-            <image class="image" :src="detail.image"></image>
-            <view v-if="detail.code && detail.status == 'A' && detail.isGive" class="gift" @click="give()"><text>转赠好友</text></view>
-        </view>
-        <view class="item">
-          <view class="label">卡券名称：</view>
-          <view class="name">{{ detail.name ? detail.name : '' }}</view>
-        </view>
-        <view v-if="detail.amount > 0" class="item">
-          <view class="label">卡券面额：</view>
-          <view class="amount">￥{{ detail.amount }}</view>
+            <view class="left">
+               <image class="image" :src="detail.image"></image>
+            </view>
+            <view class="right">
+                <view class="item">
+                  <view class="name">{{ detail.name ? detail.name : '' }}</view>
+                </view>
+                <view v-if="detail.amount > 0" class="item">
+                  <view class="amount">￥<text class="num">{{ detail.amount }}</text></view>
+                </view>
+            </view>
         </view>
         <view v-if="detail.point > 0" class="item">
           <view class="label">兑换积分：</view>
@@ -25,6 +26,7 @@
           <view class="label">适用门店：</view>
           <view>{{ detail.storeNames ? detail.storeNames : '全部'}}</view>
         </view>
+        <view v-if="detail.code && detail.status == 'A' && detail.isGive" class="gift" @click="give()"><text>转赠好友</text></view>
     </view>
     <view class="coupon-qr" v-if="detail.code">
       <view>
@@ -60,14 +62,20 @@
         </view>
       </view>
     </view>
-    <view v-if="detail.isReceive" class="footer-fixed">
+    <view class="footer-fixed" v-if="userCouponId || detail.isReceive">
       <view class="footer-container">
         <!-- 操作按钮 -->
         <view class="foo-item-btn">
           <view class="btn-wrapper">
-            <view class="btn-item btn-item-main state">
+            <view v-if="detail.isReceive" class="btn-item btn-item-main state">
               <text v-if="!detail.point || detail.point < 1">您已领取</text>
               <text v-if="detail.point && detail.point > 0">您已兑换</text>
+            </view>
+            <view v-if="userCouponId && detail.status != 'D'" class="btn-item btn-item-main" @click="remove(userCouponId)">
+              <text>删除卡券</text>
+            </view>
+            <view v-if="detail.status == 'D'" class="btn-item btn-item-main state">
+              <text>已删除</text>
             </view>
           </view>
         </view>
@@ -231,7 +239,8 @@
                 app.receiveCode = '';
                 // 显示提示
                 if (parseInt(result.code) === 200) {
-                    app.detail.isReceive = true
+                    app.detail.isReceive = true;
+                    app.detail.status = 'A';
                     app.$success("领取成功！")
                     // #ifdef MP-WEIXIN
                     MessageApi.getSubTemplate({keys: "couponArrival,couponConfirm"}).then(result => {
@@ -252,7 +261,29 @@
                 }
             })
         }
-      }
+      },
+      // 删除卡券
+      remove() {
+        const app = this;
+        if (app.isLoading == true) {
+            return false;
+        }
+        uni.showModal({
+          title: "提示",
+          content: "您确定要删除吗?",
+          success({ confirm }) {
+            if (confirm) {
+                app.isLoading = true;
+                myCouponApi.remove(app.userCouponId)
+                  .then(result => {
+                     app.getCouponDetail();
+                     app.isLoading = false;
+                  })
+                  .finally(() => app.isLoading = false)
+            }
+          }
+        });
+     }
     },
     /**
      * 分享当前页面
@@ -289,7 +320,7 @@
     color:#666666;
   }
   .base {
-        border: dashed 5rpx #cccccc;
+        border: #cccccc solid 1rpx;
         padding: 30rpx;
         border-radius: 10rpx;
         margin: 20rpx;
@@ -297,15 +328,36 @@
         height: auto;
         min-height: 420rpx;
         .coupon-main {
-            .image {
-                width: 200rpx;
-                height: 158rpx;
-                border-radius: 8rpx;
-                border: #cccccc solid 1rpx;
+            clear: both;
+            min-height: 164rpx;
+            background: #f5f5f5;
+            border-radius: 5rpx;
+            margin-bottom: 20rpx;
+            .left {
+                width: 215rpx;
+                float: left;
+                .image {
+                    width: 210rpx;
+                    height: 160rpx;
+                    border-radius: 8rpx;
+                }
             }
-            width: 100%;
+            .right {
+                width: 380rpx;
+                float: left;
+                overflow: hidden;
+                padding-left: 6rpx;
+                .name {
+                    font-size: 38rpx;
+                }
+                .num {
+                    font-size: 58rpx;
+                    color: red;
+                }
+            }
         }
         .item {
+             clear: both;
              margin-bottom: 10rpx;
              font-size: 30rpx;
              color: #666666;
@@ -313,16 +365,16 @@
                  float: left;
              }
              .amount {
-                 color: red;
                  font-weight: bold;
              }
              .name {
                  font-weight: bold;
+                 margin-left: 6rpx;
              }
         }
   }
   .coupon-qr {
-      border: dashed 5rpx #cccccc;
+      border: #cccccc solid 1rpx;
       border-radius: 10rpx;
       margin: 20rpx;
       text-align: center;
@@ -347,9 +399,9 @@
   }
   .coupon-content {
     padding: 30rpx;
-    border: dashed 5rpx #cccccc;
-    border-radius: 5rpx;
-    margin: 20rpx;
+    border: #cccccc solid 1rpx;
+    border-radius: 10rpx;
+    margin: 20rpx 20rpx 200rpx 20rpx;
     min-height: 400rpx;
     .title {
         margin-bottom: 15rpx;

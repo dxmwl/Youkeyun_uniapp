@@ -2,12 +2,18 @@
   <view v-if="!isLoading" class="container b-f p-b">
     <view class="base">
          <view class="coupon-main">
-            <image class="image" :src="detail.image"></image>
-         </view>
-         <view class="item">
-           <view class="label">卡券名称：</view>
-           <view class="name">{{ detail.name ? detail.name : '' }}</view>
-         </view>
+             <view class="left">
+                <image class="image" :src="detail.image"></image>
+             </view>
+             <view class="right">
+                 <view class="item">
+                   <view class="name">{{ detail.name ? detail.name : '' }}</view>
+                 </view>
+                 <view v-if="detail.useRule > 0" class="item">
+                   <view class="amount"><text class="num">{{ detail.useRule }}</text>次卡</view>
+                 </view>
+             </view>
+        </view>
         <view class="item">
            <view class="label">有效期至：</view>
            <view>{{ detail.effectiveDate }}</view>
@@ -54,13 +60,18 @@
     <!--领取码 end-->
     
     <!-- 底部选项卡 -->
-    <view v-if="!detail.code && !detail.isReceive" class="footer-fixed">
+    <view class="footer-fixed">
       <view class="footer-container">
-        <!-- 操作按钮 -->
         <view class="foo-item-btn">
           <view class="btn-wrapper">
-            <view class="btn-item btn-item-main" @click="receive(detail.id)">
+            <view v-if="!detail.code && !detail.isReceive" class="btn-item btn-item-main" @click="receive(detail.id)">
               <text>领取次卡</text>
+            </view>
+            <view v-if="userCouponId && detail.status != 'D'" class="btn-item btn-item-main" @click="remove(userCouponId)">
+              <text>删除卡券</text>
+            </view>
+            <view v-if="detail.status == 'D'" class="btn-item btn-item-main state">
+              <text>已删除</text>
             </view>
           </view>
         </view>
@@ -168,6 +179,7 @@
           this.$refs.receiveCodePopup.close();
           this.receive(this.couponId);
       },
+      // 领取卡券
       receive(couponId) {
         const app = this;
         if (app.detail.needReceiveCode && !app.receiveCode) {
@@ -185,6 +197,28 @@
                 app.$error(result.message);
             }
           })
+      },
+      // 删除卡券
+      remove() {
+         const app = this;
+         if (app.isLoading == true) {
+             return false;
+         }
+         uni.showModal({
+           title: "提示",
+           content: "您确定要删除吗?",
+           success({ confirm }) {
+             if (confirm) {
+                 app.isLoading = true;
+                 myCouponApi.remove(app.userCouponId)
+                   .then(result => {
+                      app.getCouponDetail();
+                      app.isLoading = false;
+                   })
+                   .finally(() => app.isLoading = false)
+             }
+           }
+         });
       },
       timeStamp: function(value) {
           var date = new Date(value);
@@ -211,22 +245,43 @@
     color:#666666;
   }
   .base {
-        border: dashed 5rpx #cccccc;
+        border: solid 1rpx #cccccc;
         padding: 30rpx;
         border-radius: 10rpx;
         margin: 20rpx;
         height: auto;
         min-height: 365rpx;
         .coupon-main {
-            .image {
-                width: 200rpx;
-                height: 158rpx;
-                border-radius: 8rpx;
-                border: solid 1rpx #cccccc;
+            clear: both;
+            min-height: 164rpx;
+            background: #f5f5f5;
+            border-radius: 5rpx;
+            margin-bottom: 20rpx;
+            .left {
+                width: 215rpx;
+                float: left;
+                .image {
+                    width: 210rpx;
+                    height: 160rpx;
+                    border-radius: 8rpx;
+                }
             }
-            width: 100%;
+            .right {
+                width: 380rpx;
+                float: left;
+                overflow: hidden;
+                padding-left: 6rpx;
+                .name {
+                    font-size: 38rpx;
+                }
+                .num {
+                    font-size: 58rpx;
+                    color: red;
+                }
+            }
         }
         .item {
+             clear: both;
              margin-bottom: 10rpx;
              font-size: 30rpx;
              color: #666666;
@@ -234,16 +289,16 @@
                  float: left;
              }
              .amount {
-                 color: red;
                  font-weight: bold;
              }
              .name {
                  font-weight: bold;
+                 margin-left: 6rpx;
              }
         }
   }
   .coupon-timer {
-      border: dashed 5rpx #cccccc;
+      border: solid 1rpx #cccccc;
       margin-top:20rpx;
       padding: 15px 30rpx 5rpx 30rpx;
       border-radius: 10rpx;
@@ -272,11 +327,11 @@
           border-radius: 40rpx;
           color: #ffffff;
           font-weight: bold;
-          background: url('/static/confirm/undo.png') no-repeat center center;
+          background: url('~@/static/confirm/undo.png') no-repeat center center;
           background-size: contain;
       }
       .active {
-        background: url('/static/confirm/do.png') no-repeat center center;
+        background: url('~@/static/confirm/do.png') no-repeat center center;
         background-size: contain;
         border: solid 1px #ffffff;
       }
@@ -288,7 +343,7 @@
       min-height: 160rpx;
   }
   .coupon-qr{
-      border: dashed 5rpx #cccccc;
+      border: solid 1rpx #cccccc;
       border-radius: 10rpx;
       margin: 20rpx;
       text-align: center;
@@ -314,9 +369,9 @@
   .coupon-content {
     font-size: 28rpx;
     padding: 30rpx;
-    border: dashed 5rpx #cccccc;
-    border-radius: 5rpx;
-    margin: 20rpx;
+    border: solid 1rpx #cccccc;
+    border-radius: 10rpx;
+    margin: 20rpx 20rpx 200rpx 20rpx;
     min-height: 450rpx;
   }
   
@@ -361,6 +416,11 @@
     // 领取按钮
     .btn-item-main {
       background: linear-gradient(to right, #f9211c, #ff6335);
+      &.state {
+        border: none;
+          color: #cccccc;
+          background: #F5F5F5;
+      }
     }
   }
 </style>
