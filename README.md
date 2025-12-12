@@ -2,6 +2,7 @@
 
 #### 介绍
 fuint会员营销系统是一套开源的实体店铺会员管理和营销系统。系统基于前后端分离的架构，后端采用<b>Java SpringBoot</b> + <b>Mysql</b>，前端基于当前流行的<b>Uniapp</b>，<b>Element UI</b>，支持小程序、h5。主要功能包含电子优惠券、储值卡、实体卡、集次卡（计次卡）、短信发送、储值卡、会员积分、会员等级权益体系，支付收款等会员日常营销工具。本系统适用于各类实体店铺，如零售超市、酒吧、酒店、汽车4S店、鲜花店、甜品店、餐饮店、农家乐等，是实体店铺会员营销必备的一款利器。
+<p>后端代码仓库：<a target="_blank" href="https://gitee.com/fuint/fuintBackend">https://gitee.com/fuint/fuintBackend</a></p>
 以下是前台的页面展示：
 <p><img src="https://fuint-cn.oss-cn-shenzhen.aliyuncs.com/screenshots/g1.png?v=1" alt="前台页面1"></p>
 <p><img src="https://fuint-cn.oss-cn-shenzhen.aliyuncs.com/screenshots/g2.png?v=2" alt="前台页面2"></p>
@@ -16,7 +17,7 @@ fuint侧重于线下实体店的私域流量的运营，同时提供会员端小
 <p>4、会员卡券齐全：储值卡、电子券、优惠券、集次卡、计次卡、实体卡购买并兑换、会员充值、余额支付。</p>
 <p>5、线上代客下单收银系统，后台管理员可帮助临柜的会员下单、扫码支付。</p>
 <p>6、支持手机短信、站内弹框消息、微信订阅消息：支持包括发货消息、卡券到期提醒、活动提醒、会员到期提醒、积分余额变动提醒等消息。</p>
-<p>小程序前端仓库：https://gitee.com/fuint/fuint-uniapp</p>
+<p>后端仓库：https://gitee.com/fuint/fuintBackend</p>
 <b>扫码小程序演示：</b><br>
 <p><img src="https://fuint-cn.oss-cn-shenzhen.aliyuncs.com/screenshots/miniapp.png" alt="小程序演示"></p>
 <br>
