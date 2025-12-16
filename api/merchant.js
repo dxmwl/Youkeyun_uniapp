@@ -3,6 +3,7 @@ import request from '@/utils/request'
 // api地址
 const api = {
   merchantInfo: 'merchantApi/merchant/info',
+  merchantStatus: 'merchantApi/merchant/status',
   settingInfo: 'merchantApi/merchantSetting/settingInfo',
   saveSetting: 'merchantApi/merchantSetting/saveSetting',
 }
@@ -15,6 +16,16 @@ export const info = (param, option) => {
     ...option
   }
   return request.get(api.merchantInfo, param, options)
+}
+
+// 检查商户服务状态
+export const status = (param, option) => {
+  const options = {
+    isPrompt: true,
+    load: true,
+    ...option
+  }
+  return request.get(api.merchantStatus, param, options)
 }
 
 // 商户设置详情

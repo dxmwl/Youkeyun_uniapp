@@ -104,7 +104,21 @@
         </block>
       </view>
     </view>
-
+    
+    <!-- 服务到期提醒弹窗 -->
+    <view class="popup-overlay" v-if="showExpirePopup">
+      <view class="popup-content">
+        <view class="popup-header">
+          <text class="popup-title">服务到期提醒</text>
+        </view>
+        <view class="popup-body">
+          <text>{{ expireMessage }}</text>
+        </view>
+        <view class="popup-footer">
+          <button class="confirm-btn" @click="closeExpirePopup">确定</button>
+        </view>
+      </view>
+    </view>
   </view>
 </template>
 
@@ -159,7 +173,11 @@
         // 订单操作
         orderNavbar,
         // 当前用户待处理数量
-        todoCounts: { refund: 0, book: 0, confirm: 0 }
+        todoCounts: { refund: 0, book: 0, confirm: 0 },
+        // 服务到期提醒弹窗
+        showExpirePopup: false,
+        // 到期提醒消息
+        expireMessage: ''
       }
     },
 
@@ -178,18 +196,34 @@
       getPageData(callback) {
         const app = this
         app.isLoading = true
-        Promise.all([app.getSetting(), app.getUserInfo()])
-          .then(result => {
-            app.isLoading = false
-            // 初始化我的服务数据
-            app.initService()
-            // 初始化订单操作数据
-            app.initOrderTabbar()
-            // 执行回调函数
-            callback && callback()
+        
+        // 先检查服务状态
+        MerchantApi.status()
+          .then(() => {
+            // 服务正常，继续获取页面数据
+            Promise.all([app.getSetting(), app.getUserInfo()])
+              .then(result => {
+                app.isLoading = false
+                // 初始化我的服务数据
+                app.initService()
+                // 初始化订单操作数据
+                app.initOrderTabbar()
+                // 执行回调函数
+                callback && callback()
+              })
+              .catch(err => {
+                console.log('catch', err)
+                app.isLoading = false
+              })
           })
           .catch(err => {
-            console.log('catch', err)
+            // 服务异常，显示到期提醒
+            console.log('service status check failed', err)
+            app.isLoading = false
+            if (err && err.message) {
+              app.showExpirePopup = true
+              app.expireMessage = err.message
+            }
           })
       },
 
@@ -286,6 +320,13 @@
       handleService({ url }) {
         console.log(url)
         this.$navTo(url)
+      },
+      
+      // 关闭服务到期提醒弹窗并退出商户管理界面
+      closeExpirePopup() {
+        this.showExpirePopup = false
+        // 返回上一页或跳转到首页
+        uni.navigateBack()
       }
     },
 
@@ -539,5 +580,59 @@
 
       }
     }
+  }
+  
+  // 服务到期提醒弹窗
+  .popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+  
+  .popup-content {
+    background-color: white;
+    border-radius: 10rpx;
+    width: 80%;
+    max-width: 500rpx;
+  }
+  
+  .popup-header {
+    padding: 30rpx;
+    text-align: center;
+    border-bottom: 1rpx solid #eee;
+  }
+  
+  .popup-title {
+    font-size: 32rpx;
+    font-weight: bold;
+  }
+  
+  .popup-body {
+    padding: 40rpx 30rpx;
+    text-align: center;
+    font-size: 28rpx;
+    color: #666;
+  }
+  
+  .popup-footer {
+    padding: 30rpx;
+    text-align: center;
+    border-top: 1rpx solid #eee;
+  }
+  
+  .confirm-btn {
+    background-color: $fuint-theme;
+    color: white;
+    border: none;
+    padding: 20rpx 40rpx;
+    border-radius: 10rpx;
+    font-size: 28rpx;
   }
 </style>
