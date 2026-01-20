@@ -1,8 +1,8 @@
-# fuint会员营销系统介绍
+# 友客云会员营销系统介绍
 
 #### 介绍
-fuint会员营销系统是一套开源的实体店铺会员管理和营销系统。系统基于前后端分离的架构，后端采用<b>Java SpringBoot</b> + <b>Mysql</b>，前端基于当前流行的<b>Uniapp</b>，<b>Element UI</b>，支持小程序、h5。主要功能包含电子优惠券、储值卡、实体卡、集次卡（计次卡）、短信发送、储值卡、会员积分、会员等级权益体系，支付收款等会员日常营销工具。本系统适用于各类实体店铺，如零售超市、酒吧、酒店、汽车4S店、鲜花店、甜品店、餐饮店、农家乐等，是实体店铺会员营销必备的一款利器。
-<p>后端代码仓库：<a target="_blank" href="https://gitee.com/fuint/fuintBackend">https://gitee.com/fuint/fuintBackend</a></p>
+友客云会员营销系统是一套开源的实体店铺会员管理和营销系统。系统基于前后端分离的架构，后端采用<b>Java SpringBoot</b> + <b>Mysql</b>，前端基于当前流行的<b>Uniapp</b>，<b>Element UI</b>，支持小程序、h5。主要功能包含电子优惠券、储值卡、实体卡、集次卡（计次卡）、短信发送、储值卡、会员积分、会员等级权益体系，支付收款等会员日常营销工具。本系统适用于各类实体店铺，如零售超市、酒吧、酒店、汽车4S店、鲜花店、甜品店、餐饮店、农家乐等，是实体店铺会员营销必备的一款利器。
+
 以下是前台的页面展示：
 <p><img src="https://fuint-cn.oss-cn-shenzhen.aliyuncs.com/screenshots/g1.png?v=1" alt="前台页面1"></p>
 <p><img src="https://fuint-cn.oss-cn-shenzhen.aliyuncs.com/screenshots/g2.png?v=2" alt="前台页面2"></p>
@@ -10,29 +10,34 @@ fuint会员营销系统是一套开源的实体店铺会员管理和营销系统
 <p><img src="https://fuint-cn.oss-cn-shenzhen.aliyuncs.com/screenshots/g4.png?v=1" alt="前台页面4"></p>
 <p><img src="https://fuint-cn.oss-cn-shenzhen.aliyuncs.com/screenshots/g5.png?v=1" alt="前台页面4"></p>
 
-fuint侧重于线下实体店的私域流量的运营，同时提供会员端小程序和收银系统的线上线下统一渠道，帮助商户降低获客成本。顾客通过扫码支付成为私域流量，支付即可成为会员。积分和卡券功能建立起会员等级体系，通过消息推送和短信营销方便触达用户。
+友客云侧重于线下实体店的私域流量的运营，同时提供会员端小程序和收银系统的线上线下统一渠道，帮助商户降低获客成本。顾客通过扫码支付成为私域流量，支付即可成为会员。积分和卡券功能建立起会员等级体系，通过消息推送和短信营销方便触达用户。
 <p>1、会员运营自动化：商家通过日常活动设置，如开卡礼设置，沉睡唤醒等，成为会员后自动给顾客送优惠券，让顾客更有黏性，提升会员运营效率。</p>
 <p>2、打通收银系统和会员营销的壁垒，代客下单收银，支付即成为会员。</p>
 <p>3、会员体系完整化：积分兑换、积分转赠、会员等级权益、积分加速、买单折扣。</p>
 <p>4、会员卡券齐全：储值卡、电子券、优惠券、集次卡、计次卡、实体卡购买并兑换、会员充值、余额支付。</p>
 <p>5、线上代客下单收银系统，后台管理员可帮助临柜的会员下单、扫码支付。</p>
 <p>6、支持手机短信、站内弹框消息、微信订阅消息：支持包括发货消息、卡券到期提醒、活动提醒、会员到期提醒、积分余额变动提醒等消息。</p>
-<p>后端仓库：https://gitee.com/fuint/fuintBackend</p>
+
 <b>扫码小程序演示：</b><br>
-<p><img src="https://fuint-cn.oss-cn-shenzhen.aliyuncs.com/screenshots/miniapp.png" alt="小程序演示"></p>
+<p><img src="./imgs/img_1.png" alt="小程序演示"></p>
 <br>
 <b>官网演示地址：</b><br>
 <p>
-   1、官网：<a target="_blank" href="https://www.fuint.cn">https://www.fuint.cn</a> 点击 -> 系统演示，演示账号：fuint / 123456<br>
-   2、swagger接口文档：<a target="_blank" href="https://www.fuint.cn/fuint-application/swagger-ui.html">https://www.fuint.cn/fuint-application/swagger-ui.html</a>
+   1、后台管理地址：<a target="_blank" href="https://youkeyun.dxmwl.com/youkeyunAdmin/">https://youkeyun.dxmwl.com/youkeyunAdmin/</a> <br>
+   2、收银端地址：<a target="_blank" href="https://youkeyun.dxmwl.com/youkeyunCashierWeb">https://youkeyun.dxmwl.com/youkeyunCashierWeb</a> <br>
+   3、商户管理员账号：  yky_yssh   密码：123456 <br>
+   4、店铺管理员账号： yky_ysdp  密码： 123456 <br>
+</p>
+<p>
+   5、官网：<a target="_blank" href="https://official.youkeyun.dxmwl.com/">https://official.youkeyun.dxmwl.com/</a>
 </p>
 
 #### 软件架构
 后端：JAVA SpringBoot + MYSQL Mybatis Plus + Redis
 前端：采用基于Vue的Uniapp、Element UI，前后端分离，支持微信小程序、h5等
 <p>后台截图：</p>
-<p><img src="https://fuint-cn.oss-cn-shenzhen.aliyuncs.com/screenshots/login.png?v=fuint" alt="登录界面"></p>
-<p><img src="https://fuint-cn.oss-cn-shenzhen.aliyuncs.com/screenshots/homeV2.png?v=fuint" alt="首页"></p>
+<p><img src="./imgs/img_2.png" alt="登录界面"></p>
+<p><img src="./imgs/img.png" alt="首页"></p>
 
 前端使用技术<br>
 2.1 Vue2<br>
@@ -69,8 +74,8 @@ fuint侧重于线下实体店的私域流量的运营，同时提供会员端小
 3.  核销卡券，会员在前台出示二维码，管理员用微信扫一扫即可核销。
 4.  卡券转赠，会员可将自己的卡券转赠给其他用户，输入对方的手机号即可完成转赠，获赠的好友会收到卡券赠送的短信。
 
-<p><img src="https://fuint-cn.oss-cn-shenzhen.aliyuncs.com/screenshots/create.png?v=fuint" alt="卡券创建界面"></p>
-<p><img src="https://fuint-cn.oss-cn-shenzhen.aliyuncs.com/screenshots/member.png?v=fuint" alt="卡券创建界面"></p>
+<p><img src="./imgs/img_3.png" alt="商品列表"></p>
+<p><img src="./imgs/img_4.png" alt="会员列表"></p>
 
 #### 后台使用
 1. 会员管理：会员新增、导入、禁用等。
@@ -88,12 +93,12 @@ fuint侧重于线下实体店的私域流量的运营，同时提供会员端小
 13. 发券记录主要根据发券的实际操作情况来记录，分为单用户发券和批量发券，同时可针对该次发券记录进行作废操作。
 14. 代客下单、收银功能。
 <p>卡券营销：</p>
-<p><img src="https://fuint-cn.oss-cn-shenzhen.aliyuncs.com/screenshots/coupon-list.png?v=fuint" alt="卡券列表"></p>
+<p><img src="./imgs/img_5.png" alt="卡券列表"></p>
 
-<p>收银代客下单功能：店员角色登录后台，从首页的“下单首页”菜单可进入代客收银下单界面，完成代客下单收银的流程。</p>
-<p><img src="https://fuint-cn.oss-cn-shenzhen.aliyuncs.com/screenshots/cashier.png?v=fuint3.0.6" alt="收银界面"></p>
+<p>收银代客下单功能：店员角色登录后台，从首页的"下单首页"菜单可进入代客收银下单界面，完成代客下单收银的流程。</p>
+<p><img src="./imgs/img_6.png" alt="收银界面"></p>
 <p>发起结算：</p>
-<p><img src="https://fuint-cn.oss-cn-shenzhen.aliyuncs.com/screenshots/cashier-1.png?v=fuint3.0.6" alt="收银结算"></p>
+<p><img src="./imgs/img_7.png" alt="收银结算"></p>
 
 #### 开发计划
 1. 完善的报表统计；
@@ -111,10 +116,10 @@ fuint侧重于线下实体店的私域流量的运营，同时提供会员端小
 5.  请勿去除版权标签，要商用请购买源码授权（非常便宜），感谢理解！
 
 不足和待完善之处请谅解！源码仅供学习交流，更多功能欢迎进群咨询讨论，或需安装帮助请联系我们（<b>麻烦先点star！！！！！！</b>）。<br>
-官方网站：https://www.fuint.cn <br>
+官方网站：https://official.youkeyun.dxmwl.com/ <br>
 开源不易，感谢支持！<br>
-<b>作者wx：fsq_better：</b><br>
-<p><img src="https://fuint-cn.oss-cn-shenzhen.aliyuncs.com/screenshots/qr.png" alt="公众号二维码"></p>
+<b>作者wx：dxmcpjl</b><br>
+<p><img src="./imgs/img_8.jpg" alt="公众号二维码" width="200" height="200"></p>
 
 
 特别鸣谢：<br>
